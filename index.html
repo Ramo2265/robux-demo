@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#191b1d">
+<title>Robux Transfer — Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#191b1d;--bar:#232527;--panel:#272a2c;--panel2:#303436;--line:#3b3f41;--text:#f7f7f8;--muted:#bdbebe;--green:#00b06f;--green2:#00d084;--yellow:#f5c84c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "Builder Sans",Arial,Helvetica,sans-serif;min-height:100vh}
+.topbar{height:64px;background:#191b1d;border-bottom:1px solid #393d3f;display:flex;align-items:center;padding:0 26px;gap:28px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:900;letter-spacing:.3px;white-space:nowrap}.mark{width:29px;height:29px;background:#f7f7f7;transform:rotate(15deg);display:grid;place-items:center;border-radius:3px}.mark:after{content:"";width:10px;height:10px;background:#191b1d;display:block}
+.nav{display:flex;gap:25px;color:#ddd;font-weight:700}.nav span{white-space:nowrap}.nav span:last-child{color:#fff}.top-right{margin-left:auto;display:flex;align-items:center;gap:12px}.demo-tag{border:1px solid #75663b;color:#f2d78a;background:#302916;border-radius:5px;padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:.7px}
+.shell{max-width:1260px;margin:0 auto;padding:25px 25px 60px}.crumb{color:#bdbebe;font-size:13px;margin:0 0 22px}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar{background:#232527;border:1px solid #343839;border-radius:9px;padding:15px 12px}.side-label{color:#9da3a5;font-size:10px;font-weight:800;letter-spacing:1px;padding:8px 10px}.side-link{display:flex;align-items:center;gap:12px;padding:11px 10px;color:#d9dddd;border-radius:6px;font-weight:600;margin:2px 0}.side-link.active{background:#3a3e40;color:white}.side-icon{width:19px;text-align:center;color:#b9c0c1;font-size:16px}
+.main{min-width:0}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin:0 0 18px}.page-head h1{font-size:28px;letter-spacing:-.5px;margin:0 0 5px}.desc{color:var(--muted);margin:0}.main-card,.info-card{background:var(--panel);border:1px solid #343839;border-radius:9px;overflow:hidden}.section-head{padding:20px 23px;border-bottom:1px solid var(--line)}.section-head h2{font-size:17px;margin:0}.content{padding:23px}.label{display:block;color:#ddd;font-weight:800;font-size:11px;letter-spacing:.55px;margin-bottom:8px}.search-row{display:flex;gap:9px}.input{width:100%;height:44px;border-radius:7px;border:1px solid #555b5e;background:#17191a;color:white;padding:0 13px;font-size:14px;outline:none}.input:focus{border-color:#aaa;box-shadow:0 0 0 1px #aaa}.btn{height:44px;border:0;border-radius:7px;padding:0 20px;background:#f7f7f7;color:#191b1d;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}.btn:hover{background:#ddd}.btn:disabled{opacity:.55;cursor:wait}.status{min-height:22px;color:#bdbebe;font-size:12px;margin:10px 0 18px}.status.error{color:#ff9292}.status.ok{color:#7ee3b6}
+.profile{display:none;background:#1d2021;border:1px solid #414648;border-radius:8px;padding:16px;align-items:center;gap:16px;margin:0 0 22px}.avatar{width:88px;height:88px;border-radius:7px;object-fit:cover;background:#353a3c}.display{font-size:19px;font-weight:800;margin-bottom:2px}.username{color:#c5c8c8}.userid{font-size:11px;color:#8f9698;margin-top:6px}.verified-note{display:inline-block;margin-top:7px;color:#8be0b9;font-size:11px}
+.divider{height:1px;background:var(--line);margin:22px 0}.amount-wrap{position:relative}.coin{position:absolute;right:13px;top:11px;color:var(--yellow);font-weight:900}.amount{padding-right:70px}.send{width:100%;background:var(--green);color:white;margin-top:14px}.send:hover{background:#009e63}.send:disabled{background:#53635c;color:#c3ceca}.disclaimer{font-size:11px;color:#aeb4b5;line-height:1.55;margin:14px 0 0}.toast{display:none;padding:13px 14px;margin-top:15px;border:1px solid #287d5c;background:#183b2d;border-radius:7px;color:#b7f2d7;font-size:13px}
+.info-card{padding:19px;margin-bottom:15px}.info-card h3{font-size:15px;margin:0 0 13px}.info-row{display:flex;gap:11px;align-items:flex-start;margin:12px 0;color:#c6caca;font-size:12px}.bullet{width:23px;height:23px;border-radius:50%;background:#3a4141;color:#dce5e1;display:grid;place-items:center;flex:none;font-size:11px;font-weight:800}.note{background:#302b1d;border:1px solid #5c5132;color:#e7d69c;padding:12px;border-radius:7px;font-size:11px;line-height:1.55}.footer{text-align:center;color:#777f81;font-size:11px;margin-top:25px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{display:none}.shell{padding:20px 15px 40px}.topbar{padding:0 15px;gap:15px}.nav{gap:14px;font-size:12px}.page-head h1{font-size:24px}}
+@media(max-width:560px){.nav{display:none}.topbar{height:58px}.brand{font-size:19px}.page-head{display:block}.demo-tag{font-size:9px}.section-head,.content{padding:18px}.search-row{flex-direction:column}.search-row .btn{width:100%}.profile{align-items:flex-start}.avatar{width:72px;height:72px}.display{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="mark"></div><span>ROBLOX</span></div>
+ <nav class="nav"><span>Keşfet</span><span>Mağaza</span><span>Oluştur</span><span>Robux</span></nav>
+ <div class="top-right"><div class="demo-tag">BAĞIMSIZ DEMO</div></div>
+</header>
+<main class="shell">
+ <div class="crumb">Robux <span style="color:#737a7c">›</span> Oyuncuya gönder</div>
+ <div class="layout">
+  <aside class="sidebar">
+   <div class="side-label">MENÜ</div>
+   <div class="side-link"><span class="side-icon">⌂</span>Ana Sayfa</div>
+   <div class="side-link"><span class="side-icon">♧</span>Profil</div>
+   <div class="side-link"><span class="side-icon">♙</span>Avatar</div>
+   <div class="side-link"><span class="side-icon">▦</span>Envanter</div>
+   <div class="side-link"><span class="side-icon">◈</span>Arkadaşlar</div>
+   <div class="side-label" style="margin-top:12px">ROBux</div>
+   <div class="side-link active"><span class="side-icon">◆</span>Transfer demosu</div>
+  </aside>
+  <section class="main">
+   <div class="page-head"><div><h1>Robux gönder</h1><p class="desc">Bir Roblox oyuncusu bul ve demo transfer ekranını kullan</p></div></div>
+   <section class="main-card">
+    <div class="section-head"><h2>Oyuncu seç</h2></div>
+    <div class="content">
+     <label class="label" for="username">ROBLOX KULLANICI ADI</label>
+     <div class="search-row"><input class="input" id="username" maxlength="20" placeholder="Kullanıcı adını gir" autocomplete="off" spellcheck="false"><button class="btn" id="find">Ara</button></div>
+     <div class="status" id="status" aria-live="polite">Kullanıcı adını yazıp Ara butonuna bas</div>
+     <div class="profile" id="profile"><img class="avatar" id="avatar" alt="Oyuncu avatarı"><div><div class="display" id="displayName"></div><div class="username" id="handle"></div><div class="userid" id="uid"></div><div class="verified-note">✓ Herkese açık Roblox profilinden bulundu</div></div></div>
+     <div class="divider"></div>
+     <h2 style="font-size:16px;margin:0 0 15px">Transfer miktarı</h2>
+     <label class="label" for="amount">GÖNDERİLECEK MİKTAR</label>
+     <div class="amount-wrap"><input class="input amount" id="amount" type="number" min="1" max="1000000" step="1" placeholder="Robux miktarı" disabled><span class="coin">R$</span></div>
+     <button class="btn send" id="send" disabled>Robux gönder</button>
+     <div class="toast" id="toast" role="status"></div>
+     <p class="disclaimer">Bu yalnızca bir arayüz demosudur. Gerçek Robux göndermez ve Roblox hesabında işlem yapmaz. Şifre, çerez veya hesap erişimi istemez.</p>
+    </div>
+   </section>
+   <div class="footer">Bağımsız Roblox arayüz demosu · Gerçek transfer yapılmaz</div>
+  </section>
+ </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let selectedUser=null;
+function setStatus(message,type=''){const el=$('status');el.textContent=message;el.className='status '+type}
+async function getJson(url){
+ const response=await fetch(url,{method:'GET',headers:{'Accept':'application/json'}});
+ if(!response.ok)throw new Error('HTTP '+response.status);
+ return response.json();
+}
+async function firstWorkingJson(urls){
+ let lastError;
+ for(const url of urls){try{return await getJson(url)}catch(error){lastError=error}}
+ throw lastError||new Error('API bağlantısı kurulamadı');
+}
+async function findPlayer(){
+ const username=$('username').value.trim();
+ $('toast').style.display='none';$('profile').style.display='none';$('amount').disabled=true;$('send').disabled=true;selectedUser=null;
+ if(!username){setStatus('Bir Roblox kullanıcı adı gir','error');return}
+ $('find').disabled=true;$('find').textContent='Aranıyor…';setStatus('Roblox oyuncusu aranıyor…');
+ try{
+  const encoded=encodeURIComponent(username);
+  // Roblox'un resmi endpoint'i denenir; CORS veya ağ hatasında roproxy yedek olarak kullanılır.
+  const searchData=await firstWorkingJson([
+   'https://users.roblox.com/v1/users/search?keyword='+encoded+'&limit=10',
+   'https://users.roproxy.com/v1/users/search?keyword='+encoded+'&limit=10'
+  ]);
+  const users=Array.isArray(searchData.data)?searchData.data:[];
+  const user=users.find(u=>String(u.name||'').toLowerCase()===username.toLowerCase());
+  if(!user)throw new Error('Bu kullanıcı adıyla tam eşleşen hesap bulunamadı. Yazımı kontrol et');
+  const id=encodeURIComponent(user.id);
+  const thumbData=await firstWorkingJson([
+   'https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds='+id+'&size=150x150&format=Png&isCircular=false',
+   'https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds='+id+'&size=150x150&format=Png&isCircular=false'
+  ]);
+  const image=thumbData.data?.[0]?.imageUrl;
+  selectedUser=user;
+  $('avatar').src=image||'';
+  $('displayName').textContent=user.displayName||user.name;
+  $('handle').textContent='@'+user.name;
+  $('uid').textContent='User ID: '+user.id;
+  $('profile').style.display='flex';$('amount').disabled=false;$('send').disabled=false;
+  setStatus('Oyuncu başarıyla bulundu','ok');
+ }catch(error){
+  let message=error.message||'Bilinmeyen hata';
+  if(error instanceof TypeError || /Failed to fetch|NetworkError/i.test(message)){
+   message='Roblox API bağlantısı tarayıcı tarafından engelleniyor olabilir. Sayfayı file:// yerine localhost üzerinden açmayı dene';
+  }
+  setStatus(message,'error');
+ }finally{$('find').disabled=false;$('find').textContent='Ara'}
+}
+$('find').addEventListener('click',findPlayer);
+$('username').addEventListener('keydown',e=>{if(e.key==='Enter')findPlayer()});
+$('send').addEventListener('click',()=>{
+ const n=Number($('amount').value);
+ if(!selectedUser){setStatus('Önce bir oyuncu bul','error');return}
+ if(!Number.isInteger(n)||n<1||n>1000000){setStatus('1 ile 1.000.000 arasında geçerli bir miktar gir','error');return}
+ $('toast').textContent='Demo tamamlandı: @'+selectedUser.name+' kullanıcısına '+n.toLocaleString('tr-TR')+' Robux gönderme işlemi simüle edildi. Gerçek transfer yapılmadı.';
+ $('toast').style.display='block';
+});
+</script>
+</body></html>
